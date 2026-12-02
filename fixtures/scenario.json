@@ -1,0 +1,173 @@
+{
+  "scenarioId": "storage-dispatch-safety-scenario-a",
+  "recordedAt": "2026-11-30T11:00:00.000Z",
+  "description": "储能站安全与调度资料的本地合成资料，只记录输入事实，不预设业务处理结果。",
+  "actors": [
+    {
+      "actorId": "actor-1",
+      "role": "site_dispatcher",
+      "label": "合成角色 1"
+    },
+    {
+      "actorId": "actor-2",
+      "role": "safety_operator",
+      "label": "合成角色 2"
+    },
+    {
+      "actorId": "actor-3",
+      "role": "park_scheduler",
+      "label": "合成角色 3"
+    }
+  ],
+  "devices": [
+    {
+      "deviceId": "storage-dispatch-safety-device-1",
+      "kind": "battery_cluster",
+      "epoch": "epoch-1",
+      "registeredAt": "2026-11-28T08:00:00.000Z"
+    },
+    {
+      "deviceId": "storage-dispatch-safety-device-2",
+      "kind": "site_controller",
+      "epoch": "epoch-2",
+      "registeredAt": "2026-11-28T08:01:00.000Z"
+    },
+    {
+      "deviceId": "storage-dispatch-safety-device-3",
+      "kind": "energy_meter",
+      "epoch": "epoch-3",
+      "registeredAt": "2026-11-28T08:02:00.000Z"
+    }
+  ],
+  "contracts": [
+    {
+      "contractId": "storage-dispatch-safety-contract-a",
+      "kind": "operating_scope",
+      "version": "v1",
+      "issuedAt": "2026-11-30T08:00:00.000Z",
+      "payload": {
+        "scope": "synthetic-a"
+      }
+    },
+    {
+      "contractId": "storage-dispatch-safety-contract-b",
+      "kind": "updated_boundary",
+      "version": "v2",
+      "issuedAt": "2026-11-30T09:15:00.000Z",
+      "payload": {
+        "scope": "synthetic-b"
+      }
+    }
+  ],
+  "messages": [
+    {
+      "envelopeId": "env-001",
+      "messageId": "msg-001",
+      "deviceId": "storage-dispatch-safety-device-1",
+      "deviceEpoch": "epoch-1",
+      "reportedBy": "actor-1",
+      "operation": "commitment_opened",
+      "sequence": 1,
+      "observedAt": "2026-11-30T09:00:00.000Z",
+      "receivedAt": "2026-11-30T9:00:05.000Z",
+      "payload": {
+        "syntheticValue": 10,
+        "contractVersion": "v1"
+      }
+    },
+    {
+      "envelopeId": "env-002",
+      "messageId": "msg-002",
+      "deviceId": "storage-dispatch-safety-device-2",
+      "deviceEpoch": "epoch-2",
+      "reportedBy": "actor-2",
+      "operation": "cluster_isolated",
+      "sequence": 2,
+      "observedAt": "2026-11-30T09:05:00.000Z",
+      "receivedAt": "2026-11-30T10:12:05.000Z",
+      "payload": {
+        "syntheticValue": 11,
+        "contractVersion": "v1"
+      }
+    },
+    {
+      "envelopeId": "env-003",
+      "messageId": "msg-003",
+      "deviceId": "storage-dispatch-safety-device-3",
+      "deviceEpoch": "epoch-3",
+      "reportedBy": "actor-3",
+      "operation": "power_targeted",
+      "sequence": 3,
+      "observedAt": "2026-11-30T09:10:00.000Z",
+      "receivedAt": "2026-11-30T9:10:05.000Z",
+      "payload": {
+        "syntheticValue": 12,
+        "contractVersion": "v1"
+      }
+    },
+    {
+      "envelopeId": "env-004",
+      "messageId": "msg-004",
+      "deviceId": "storage-dispatch-safety-device-1",
+      "deviceEpoch": "epoch-1",
+      "reportedBy": "actor-1",
+      "operation": "telemetry_sampled",
+      "sequence": 4,
+      "observedAt": "2026-11-30T09:15:00.000Z",
+      "receivedAt": "2026-11-30T9:15:05.000Z",
+      "payload": {
+        "syntheticValue": 13,
+        "contractVersion": "v1"
+      }
+    },
+    {
+      "envelopeId": "env-005",
+      "messageId": "msg-005",
+      "deviceId": "storage-dispatch-safety-device-2",
+      "deviceEpoch": "epoch-2",
+      "reportedBy": "actor-2",
+      "operation": "window_settled",
+      "sequence": 5,
+      "observedAt": "2026-11-30T09:20:00.000Z",
+      "receivedAt": "2026-11-30T9:20:05.000Z",
+      "payload": {
+        "syntheticValue": 14,
+        "contractVersion": "v2"
+      }
+    },
+    {
+      "envelopeId": "env-006",
+      "messageId": "msg-002",
+      "deviceId": "storage-dispatch-safety-device-3",
+      "deviceEpoch": "epoch-3",
+      "reportedBy": "actor-3",
+      "operation": "commitment_opened",
+      "sequence": 6,
+      "observedAt": "2026-11-30T09:25:00.000Z",
+      "receivedAt": "2026-11-30T10:32:05.000Z",
+      "payload": {
+        "syntheticValue": 15,
+        "contractVersion": "v2"
+      }
+    },
+    {
+      "envelopeId": "env-007",
+      "messageId": "msg-007",
+      "deviceId": "storage-dispatch-safety-device-1",
+      "deviceEpoch": "epoch-1",
+      "reportedBy": "actor-1",
+      "operation": "cluster_isolated",
+      "sequence": 7,
+      "observedAt": "2026-11-30T09:30:00.000Z",
+      "receivedAt": "2026-11-30T9:30:05.000Z",
+      "payload": {
+        "syntheticValue": 16,
+        "contractVersion": "v2"
+      }
+    }
+  ],
+  "notes": [
+    "额定能力、已确认可用能力和设备实际执行分别记录。",
+    "所有人员、设施、设备、时间和数值均为本地合成。"
+  ]
+}
