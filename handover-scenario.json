@@ -1,0 +1,123 @@
+{
+  "contract": {
+    "capacityUnit": "synthetic",
+    "onlineAvailable": 7,
+    "possibleOfflineUse": 3,
+    "dailyMax": 10,
+    "A": {
+      "window": [
+        25,
+        34
+      ],
+      "min": 6,
+      "fallback": true
+    },
+    "B": {
+      "window": [
+        29,
+        36
+      ],
+      "min": 5,
+      "fallback": true
+    },
+    "switchDelay": 3
+  },
+  "before": [
+    {
+      "at": 25,
+      "kind": "commitment-active",
+      "object": "A",
+      "subject": "window-a"
+    },
+    {
+      "at": 27,
+      "kind": "cluster-offline",
+      "object": "C1",
+      "subject": "lease-3"
+    },
+    {
+      "at": 28,
+      "kind": "risk-isolated",
+      "object": "C2",
+      "subject": "ack"
+    },
+    {
+      "at": 29,
+      "kind": "new-target-arrived",
+      "object": "B",
+      "subject": "window-b"
+    },
+    {
+      "at": 30,
+      "kind": "station-boundary-confirmed",
+      "object": "C1",
+      "subject": "remaining-autonomy"
+    }
+  ],
+  "branches": [
+    [
+      {
+        "at": 30,
+        "kind": "maintain-online-allocation",
+        "object": "online",
+        "subject": "A"
+      },
+      {
+        "at": 31,
+        "kind": "settle-unconfirmed-quantity",
+        "object": "B",
+        "subject": "wait"
+      },
+      {
+        "at": 33,
+        "kind": "earlier-window-observed",
+        "object": "A",
+        "subject": "actual"
+      },
+      {
+        "at": 34,
+        "kind": "actual-cluster-release",
+        "object": "C1",
+        "subject": "lease-3"
+      },
+      {
+        "at": 35,
+        "kind": "revised-target-accepted",
+        "object": "B",
+        "subject": "new-window"
+      }
+    ],
+    [
+      {
+        "at": 30,
+        "kind": "antecedent-commitment-revised",
+        "object": "A",
+        "subject": "agreed-fallback"
+      },
+      {
+        "at": 31,
+        "kind": "transfer-online-allocation",
+        "object": "online",
+        "subject": "B"
+      },
+      {
+        "at": 33,
+        "kind": "later-window-observed",
+        "object": "B",
+        "subject": "actual"
+      },
+      {
+        "at": 34,
+        "kind": "actual-cluster-release",
+        "object": "C1",
+        "subject": "lease-3"
+      },
+      {
+        "at": 35,
+        "kind": "later-recovery-request",
+        "object": "A",
+        "subject": "new-window"
+      }
+    ]
+  ]
+}
