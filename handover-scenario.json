@@ -10,7 +10,14 @@
         34
       ],
       "min": 6,
-      "fallback": true
+      "fallback": {
+        "units": 2,
+        "span": [
+          30,
+          34
+        ],
+        "preauthorized": false
+      }
     },
     "B": {
       "window": [
@@ -18,9 +25,18 @@
         36
       ],
       "min": 5,
-      "fallback": true
+      "fallback": {
+        "units": 1,
+        "span": [
+          31,
+          34
+        ],
+        "preauthorized": false
+      }
     },
-    "switchDelay": 3
+    "switchDelay": 3,
+    "onlineAvailableKind": "confirmed-after-isolation",
+    "switchDelayFrom": "operator-transition-accepted"
   },
   "before": [
     {
@@ -60,13 +76,20 @@
         "at": 30,
         "kind": "maintain-online-allocation",
         "object": "online",
-        "subject": "A"
+        "subject": "A",
+        "units": 6,
+        "span": [
+          30,
+          34
+        ]
       },
       {
         "at": 31,
         "kind": "settle-unconfirmed-quantity",
         "object": "B",
-        "subject": "wait"
+        "subject": "wait",
+        "units": 1,
+        "acceptedBy": "B-dispatch"
       },
       {
         "at": 33,
@@ -81,10 +104,28 @@
         "subject": "lease-3"
       },
       {
+        "at": 34,
+        "kind": "cluster-self-check",
+        "object": "C1",
+        "subject": "passed"
+      },
+      {
+        "at": 34,
+        "kind": "configuration-confirmed",
+        "object": "C1",
+        "subject": "usable-3"
+      },
+      {
         "at": 35,
         "kind": "revised-target-accepted",
         "object": "B",
         "subject": "new-window"
+      },
+      {
+        "at": 36,
+        "kind": "target-actually-dispatched",
+        "object": "B",
+        "subject": "revised-5"
       }
     ],
     [
@@ -92,13 +133,20 @@
         "at": 30,
         "kind": "antecedent-commitment-revised",
         "object": "A",
-        "subject": "agreed-fallback"
+        "subject": "agreed-fallback",
+        "units": 2,
+        "acceptedBy": "A-dispatch"
       },
       {
         "at": 31,
         "kind": "transfer-online-allocation",
         "object": "online",
-        "subject": "B"
+        "subject": "B",
+        "units": 5,
+        "span": [
+          31,
+          34
+        ]
       },
       {
         "at": 33,
@@ -113,10 +161,28 @@
         "subject": "lease-3"
       },
       {
+        "at": 34,
+        "kind": "cluster-self-check",
+        "object": "C1",
+        "subject": "passed"
+      },
+      {
+        "at": 34,
+        "kind": "configuration-confirmed",
+        "object": "C1",
+        "subject": "usable-3"
+      },
+      {
         "at": 35,
         "kind": "later-recovery-request",
         "object": "A",
         "subject": "new-window"
+      },
+      {
+        "at": 36,
+        "kind": "target-recovery-accepted",
+        "object": "A",
+        "subject": "restored-6"
       }
     ]
   ]
