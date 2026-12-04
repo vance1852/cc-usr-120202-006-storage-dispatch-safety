@@ -36,7 +36,12 @@
     },
     "switchDelay": 3,
     "onlineAvailableKind": "confirmed-after-isolation",
-    "switchDelayFrom": "operator-transition-accepted"
+    "switchDelayFrom": "operator-transition-accepted",
+    "laterRecovery": {
+      "newRequestsRequireSwitchDelay": true,
+      "newPowerCapacityFrom34": "7 online plus 3 recovered C1",
+      "availableToPromiseSubtractActiveAndUnverified": true
+    }
   },
   "before": [
     {
@@ -122,10 +127,18 @@
         "subject": "new-window"
       },
       {
-        "at": 36,
+        "at": 38,
         "kind": "target-actually-dispatched",
         "object": "B",
-        "subject": "revised-5"
+        "subject": "revised-5",
+        "units": 5
+      },
+      {
+        "at": 39,
+        "kind": "meter-confirmed",
+        "object": "B",
+        "units": 5,
+        "netAvailableToNewRequests": 5
       }
     ],
     [
@@ -139,20 +152,47 @@
       },
       {
         "at": 31,
+        "kind": "transfer-request-queued",
+        "object": "online",
+        "subject": "B",
+        "dueAt": 33
+      },
+      {
+        "at": 33,
         "kind": "transfer-online-allocation",
         "object": "online",
         "subject": "B",
         "units": 5,
         "span": [
-          31,
-          34
-        ]
+          33,
+          36
+        ],
+        "acceptedBy": "B-dispatch"
       },
       {
         "at": 33,
         "kind": "later-window-observed",
         "object": "B",
         "subject": "actual"
+      },
+      {
+        "at": 32,
+        "kind": "adjusted-span-accepted",
+        "object": "B",
+        "span": [
+          33,
+          36
+        ]
+      },
+      {
+        "at": 33,
+        "kind": "actual-online-segment-signed",
+        "object": "B",
+        "span": [
+          33,
+          36
+        ],
+        "units": 5
       },
       {
         "at": 34,
@@ -183,7 +223,34 @@
         "kind": "target-recovery-accepted",
         "object": "A",
         "subject": "restored-6"
+      },
+      {
+        "at": 39,
+        "kind": "target-actually-dispatched",
+        "object": "A",
+        "units": 6
+      },
+      {
+        "at": 40,
+        "kind": "meter-confirmed",
+        "object": "A",
+        "units": 6,
+        "netAvailableToNewRequests": 4
       }
     ]
+  ],
+  "commonFollowup": [
+    {
+      "at": 34,
+      "kind": "independent-actual-C1-release-witness"
+    },
+    {
+      "at": 37,
+      "kind": "B-old-window-reconciliation"
+    },
+    {
+      "at": 40,
+      "kind": "next-dispatch-availability-query"
+    }
   ]
 }
